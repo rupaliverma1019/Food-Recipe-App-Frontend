@@ -2,6 +2,7 @@ import React from 'react'
 import Banner from './Banner'
 import bannerimg from '../assets/foodRecipe.png'
 import Myrecipe from './Myrecipe'
+import "../App.css"
 const Home = () => {
 return (
 <div>

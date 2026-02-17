@@ -6,7 +6,7 @@ import Main from './component/Main';
 
 const App = () => {
   return (
-    <div>
+    <div className='container'>
 
       <Header/>
       <Main/>
