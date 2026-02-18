@@ -1,9 +1,12 @@
 import React from 'react'
-import Banner from './Banner'
 import bannerimg from '../assets/foodRecipe.png'
 import Myrecipe from './Myrecipe'
 import "../App.css"
+import { useNavigate } from 'react-router-dom'
+
+
 const Home = () => {
+    const navigate = useNavigate()
 return (
 <div>
     <div className='banner'>
@@ -16,7 +19,7 @@ return (
                 Cook with love, serve with joy.
                 From quick bites to festive delights — all in one place.
                 Your kitchen, your rules, your perfect recipe.</p>
-<button >Share Your Recipe</button>
+<button onClick={()=>navigate('/addRecipe')}>Share Your Recipe</button>
         </div>
         <div className='banner-image'>
 <img src={bannerimg}></img>

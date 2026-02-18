@@ -4,6 +4,7 @@ import Home from '../pages/Home';
 import Myrecipe from '../pages/Myrecipe';
 import Favourites from '../pages/Favourites';
 import Login from '../pages/Login';
+import AddRecipe from '../pages/AddRecipe';
 
 const Main = () => {
   return (
@@ -13,6 +14,7 @@ const Main = () => {
         <Route path="/myrecipe" element={<Myrecipe/>} />
         <Route path="/favourites" element={<Favourites/>} />
         <Route path="/login" element={<Login/>} />
+        <Route path='/addRecipe' element={<AddRecipe/>}/>
       </Routes>
     </div>
   )
