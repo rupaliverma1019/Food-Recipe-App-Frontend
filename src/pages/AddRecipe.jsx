@@ -6,14 +6,18 @@ const AddRecipe = () => {
     const[recipeData, setRecipeData ] =  useState({})
     const navigate = useNavigate()
     const onHandleChange = (e) =>{
-            let val = (e.target.name==='ingrediants') ? e.target.value.split(",") : e.target.value;
+            let val = (e.target.name==='ingrediants') ? e.target.value.split(",")  : (e.target.name==='file') ? e.target.files[0] : e.target.value;
             setRecipeData(pre =>({...pre , [e.target.name]:val}))
     }
 
     const onHandleSubmit = async(e)=>{
         e.preventDefault()
         console.log(recipeData);
-        await axios.post("http://localhost:5000/api/recipes" , recipeData)
+        await axios.post("http://localhost:5000/api/recipes" , recipeData , {
+            headers:{
+                'Content-Type' : 'multipart/form-data'
+            }
+        })
         .then(()=>navigate("/"))
 
     }
@@ -30,7 +34,7 @@ const AddRecipe = () => {
                 <label>Instructions</label>
                 <input type='text' className='input-textarea' name='instructions' rows='5' onChange={onHandleChange}/>
                 <label>Recipe Image</label>
-                <input type='file' className='input' name='file' />
+                <input type='file' className='input' name='file' onChange={onHandleChange} />
                 <button>Add Recipe</button>
             </form>
         </div>

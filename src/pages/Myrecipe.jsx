@@ -21,8 +21,15 @@ const Myrecipe = () => {
    {
     recipes.length===0 ? (<p>No recipes found</p>) : (recipes.map((recipe) => (
           <div key={recipe._id}>
+             <img
+    src={`http://localhost:5000/images/${recipe.image}`}
+    alt={recipe.title}
+    width="200"
+  />
             <h3>{recipe.title}</h3>
+            <h3>{recipe.time}</h3>
             <p>{recipe.instructions}</p>
+            <p>{recipe.ingrediants}</p>
            
           </div>
         )))
