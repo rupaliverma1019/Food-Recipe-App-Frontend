@@ -1,5 +1,6 @@
 div#root {
     padding: 0px 30px;
+    width: 100%;
 }
 .container {
     position: relative;
@@ -149,3 +150,187 @@ header {
         transform: translateY(0) scale(1);
     }
 }
+
+.recipe-card {
+  width: 100%;
+  background: aliceblue;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: Arial, sans-serif;
+  display:flex;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.recipe-card > div {
+  padding: 14px;
+}
+
+.recipe-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.time {
+  font-size: 13px;
+  background: #ffe9e3;
+  color: #ff5a2c;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.recipe-card p {
+  font-size: 14px;
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Container if you show multiple cards */
+.recipe-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .recipe-card {
+    width: 100%;
+  }
+
+  .recipe-card img {
+    height: 150px;
+  }
+
+  .recipe-heading {
+    font-size: 16px;
+  }
+
+  .recipe-card p {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .recipe-card {
+    border-radius: 10px;
+  }
+
+  .recipe-card > div {
+    padding: 12px;
+  }
+
+  .recipe-card img {
+    height: 140px;
+  }
+
+  .recipe-heading {
+    font-size: 15px;
+  }
+
+  .time {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}
+
+
+/* Container */
+.add-recipe-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Form card */
+.add-recipe-form .form {
+  width: 420px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* Labels */
+.add-recipe-form .form label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Inputs */
+.add-recipe-form .input,
+.add-recipe-form .input-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* Focus effect */
+.add-recipe-form .input:focus,
+.add-recipe-form .input-textarea:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.15);
+}
+
+/* File input spacing */
+.add-recipe-form input[type="file"] {
+  padding: 6px;
+  border: none;
+}
+
+/* Submit button */
+.add-recipe-form .form button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #6c63ff;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Button hover */
+.add-recipe-form .form button:hover {
+  background: #574fd6;
+  transform: translateY(-1px);
+}
+
+/* Button active */
+.add-recipe-form .form button:active {
+  transform: scale(0.98);
+}
+
+

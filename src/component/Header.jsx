@@ -33,7 +33,7 @@ const Header = () => {
         </nav>
 
         <button onClick={toggleLogin}>
-          {isLoggedIn ? "Login" : "Logout"}
+          {isLoggedIn ? "Logout" : "Login"}
         </button>
       </header>
 

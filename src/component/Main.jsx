@@ -5,7 +5,7 @@ import Myrecipe from '../pages/Myrecipe';
 import Favourites from '../pages/Favourites';
 import Login from '../pages/Login';
 import AddRecipe from '../pages/AddRecipe';
-
+import ProtectedRoute from '../pages/ProtectedRoute';
 const Main = () => {
   return (
     <div>
@@ -14,7 +14,15 @@ const Main = () => {
         <Route path="/myrecipe" element={<Myrecipe/>} />
         <Route path="/favourites" element={<Favourites/>} />
         <Route path="/login" element={<Login/>} />
-        <Route path='/addRecipe' element={<AddRecipe/>}/>
+        <Route 
+            path="/addRecipe" 
+            element={
+              <ProtectedRoute>
+                <AddRecipe/>
+              </ProtectedRoute>
+            } 
+          />
+
       </Routes>
     </div>
   )

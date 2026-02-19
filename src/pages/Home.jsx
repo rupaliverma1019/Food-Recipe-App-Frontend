@@ -7,6 +7,17 @@ import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
     const navigate = useNavigate()
+const handleShareRecipe = () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    navigate("/login");
+  } else {
+    navigate("/addRecipe");
+  }
+};
+
+
 return (
 <div>
     <div className='banner'>
@@ -19,7 +30,11 @@ return (
                 Cook with love, serve with joy.
                 From quick bites to festive delights — all in one place.
                 Your kitchen, your rules, your perfect recipe.</p>
-<button onClick={()=>navigate('/addRecipe')}>Share Your Recipe</button>
+<button onClick={handleShareRecipe}>
+  Share Your Recipe
+</button>
+
+
         </div>
         <div className='banner-image'>
 <img src={bannerimg}></img>
